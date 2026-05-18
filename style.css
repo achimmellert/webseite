@@ -53,7 +53,7 @@ body {
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--accent-color);
-    background-color: var(--card-bg); /* Sichtbar bevor das echte Bild lädt */
+    background-color: var(--card-bg);
 }
 
 .profile-title h1 {
@@ -161,18 +161,42 @@ h2::before {
     transform: translateY(-2px);
 }
 
-/* Icons Styling */
+/* Icons Styling (Devicon) */
 .tech-card i {
     font-size: 2.2rem;
 }
 
-/* Custom Icons für fehlende Logos (Polars, Flet) */
-.custom-icon {
-    font-size: 1.8rem;
+/* Styling für Simple-Icons SVGs (Sklearn, Celery, MLflow, Polars) */
+.simple-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    filter: brightness(0) invert(1); 
+    object-fit: contain;
+}
+
+/* Styling für die technologischen Text-Badges (XGBoost & Flet) */
+.tech-txt-icon {
+    font-size: 1.1rem;
+    font-weight: 800;
+    width: 2.2rem;
     height: 2.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 6px;
+    background-color: #334155;
+    letter-spacing: -1px;
+    font-family: monospace;
+}
+
+.xgboost-badge {
+    color: #ff6f00;
+    border: 1.5px solid #ff6f00;
+}
+
+.flet-badge {
+    color: #00d2ff;
+    border: 1.5px solid #00d2ff;
 }
 
 .tech-card span {
