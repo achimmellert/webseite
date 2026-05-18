@@ -1,13 +1,15 @@
-/* Grundlegendes CSS-Reset & Variablen für das helle, leicht gelbliche Design */
+/* Grundlegendes CSS-Reset & angepasste Variablen */
 :root {
-    --bg-color: #fdfaf2;     /* Edles, leichtes Gelb/Creme (Ivory) */
-    --card-bg: #ffffff;      /* Reines Weiß für die Tech-Karten */
-    --text-main: #1e293b;    /* Dunkles Schiefergrau für perfekten Kontrast */
-    --text-muted: #475569;   /* Mittleres Grau für Fließtext */
-    --accent-color: #0f172a; /* Hauptfarbe für Icons und Titel */
-    --accent-hover: #2563eb; /* Modernes Tech-Blau beim Hovern */
-    --border-color: #e2e8f0; /* Subtile, helle Trennlinien */
-    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --bg-color: #fcfbf7;     /* Sehr heller, warmer Creme/Gelb-Ton */
+    --text-main: #2b2b2b;    /* Weiches Schwarz für Fließtext */
+    --text-muted: #5e5e5e;   /* Grau für Untertitel */
+    --accent-color: #1a1a1a; 
+    --accent-hover: #d97706; /* Warmer Senf/Gelb-Ton beim Hovern (ersetzt das Blau) */
+    --border-color: #e5e5e5;
+    
+    /* Mix aus klassischer System-Schrift und Monospace für den "Entwickler"-Look */
+    --font-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
 }
 
 * {
@@ -20,27 +22,28 @@ body {
     background-color: var(--bg-color);
     color: var(--text-main);
     font-family: var(--font-stack);
-    line-height: 1.6;
-    padding: 50px 20px;
+    line-height: 1.7;
+    padding: 60px 20px;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
 .container {
-    max-width: 800px;
+    max-width: 760px; /* Etwas schmaler für besseren Lesefluss */
     margin: 0 auto;
     width: 100%;
     flex: 1;
 }
 
-/* Header / Profil-Sektion */
+/* Header Sektion */
 .profile-header {
     display: flex;
-    align-items: center;
-    gap: 30px;
-    padding-bottom: 35px;
-    border-bottom: 1px solid var(--border-color);
+    align-items: flex-start; /* Asymmetrische Ausrichtung */
+    gap: 35px;
+    padding-bottom: 45px;
+    margin-bottom: 45px;
+    border-bottom: 1px dashed var(--border-color); /* Gestrichelte Linie statt solid, wirkt mehr handgemacht */
 }
 
 .avatar-container {
@@ -48,159 +51,134 @@ body {
 }
 
 .profile-img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    border-radius: 12px; /* Leicht abgerundete Ecken statt perfekter Kreis */
     object-fit: cover;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    filter: grayscale(10%); /* Nimmt dem Bild etwas Sättigung für einen professionelleren Look */
 }
 
 .profile-title h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
+    font-size: 2.4rem;
+    font-weight: 800;
     color: var(--accent-color);
-    margin-bottom: 4px;
-    letter-spacing: -0.04em;
+    margin-bottom: 5px;
+    letter-spacing: -0.03em;
 }
 
 .subtitle {
-    font-size: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
     color: var(--text-muted);
-    margin-bottom: 12px;
-    font-weight: 400;
+    margin-bottom: 18px;
 }
 
-/* Container für die minimalistischen Icons */
+/* Container für Icons */
 .profile-actions {
     display: flex;
-    gap: 12px;
-    margin-top: 10px;
+    align-items: center;
+    gap: 25px; /* Vergrößerter Abstand zwischen CV und Github */
 }
 
-/* Minimalistischer Icon-Button-Stil */
+/* Gemeinsamer Stil für beide Icons */
 .icon-link {
-    color: var(--text-muted);
+    color: var(--text-main);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
+    text-decoration: none;
     transition: all 0.2s ease-in-out;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+/* Spezifisch für den CV-Button (als dezente Pille) */
+.cv-link {
+    gap: 8px;
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+/* Spezifisch für das GitHub-Icon */
+.github-link {
+    width: 38px;
+    height: 38px;
 }
 
 .icon-link:hover {
     color: var(--accent-hover);
     border-color: var(--accent-hover);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
 }
 
 /* Über mich Sektion */
 .about-section {
-    padding: 40px 0;
+    margin-bottom: 60px;
 }
 
+/* Technische, minimalistische Überschriften */
 h2 {
-    font-size: 1.4rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-    color: var(--accent-color);
-    position: relative;
-    padding-left: 14px;
-    letter-spacing: -0.02em;
-}
-
-h2::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 5px;
-    bottom: 5px;
-    width: 3.5px;
-    background-color: var(--text-main);
-    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 25px;
 }
 
 .about-text p {
-    color: var(--text-muted);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     font-size: 1.05rem;
-    text-align: justify;
+    color: var(--text-main);
 }
 
-.about-text strong {
-    color: var(--accent-color);
-    font-weight: 600;
-}
-
-/* Tech-Stack Sektion */
-.tech-section {
-    padding-bottom: 50px;
-}
-
-.tech-intro {
-    color: var(--text-muted);
-    margin-bottom: 25px;
-    font-size: 0.95rem;
-}
-
+/* Tech-Stack Sektion - Weg von den klobigen KI-Karten, hin zu Minimalismus */
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 20px;
 }
 
 .tech-card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    text-align: center;
+    padding: 15px 10px;
+    border-bottom: 2px solid transparent; /* Dezente Hover-Linie statt Kasten */
     transition: all 0.2s ease;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.01);
 }
 
 .tech-card:hover {
-    border-color: #cbd5e1;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    border-bottom: 2px solid var(--accent-hover);
+    transform: translateY(-3px);
 }
 
-/* Icons Definitionen */
 .tech-card i {
-    font-size: 2rem;
+    font-size: 2.2rem;
 }
 
-/* Simple-Icons SVGs erhalten ein leichtes Abdunkeln, passen perfekt auf weiß */
 .simple-icon {
-    width: 2rem;
-    height: 2rem;
+    width: 2.2rem;
+    height: 2.2rem;
     object-fit: contain;
 }
 
-/* Technologische Text-Badges (XGBoost & Flet) */
+/* Text-Badges (XGBoost & Flet) */
 .tech-txt-icon {
+    font-family: var(--font-mono);
     font-size: 1rem;
-    font-weight: 800;
-    width: 2rem;
-    height: 2rem;
+    font-weight: bold;
+    width: 2.2rem;
+    height: 2.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 6px;
-    background-color: #f1f5f9;
-    letter-spacing: -0.5px;
-    font-family: monospace;
+    border-radius: 4px;
+    background-color: transparent;
 }
 
 .xgboost-badge {
@@ -215,26 +193,28 @@ h2::before {
 
 .tech-card span {
     font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-main);
+    font-family: var(--font-mono); /* Tech-Stack Namen in Monospace */
+    color: var(--text-muted);
 }
 
 /* Footer */
 .footer {
-    text-align: center;
-    padding: 25px 0;
-    color: #94a3b8;
+    text-align: left; /* Linksbündig wirkt unkonventioneller/moderner */
+    padding: 30px 0;
+    font-family: var(--font-mono);
+    color: #a3a3a3;
     font-size: 0.8rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px dashed var(--border-color);
     margin-top: auto;
 }
 
-/* Responsive Anpassungen */
+/* Responsive */
 @media (max-width: 600px) {
     .profile-header {
         flex-direction: column;
+        align-items: center;
         text-align: center;
-        gap: 15px;
+        gap: 20px;
     }
     
     .profile-actions {
@@ -242,11 +222,11 @@ h2::before {
     }
     
     .tech-grid {
-        grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
         gap: 10px;
     }
     
-    body {
-        padding: 30px 15px;
+    .footer {
+        text-align: center;
     }
 }
