@@ -167,7 +167,7 @@ h2 {
     object-fit: contain;
 }
 
-/* Text-Badges (XGBoost & Flet) */
+/* Text-Badges (XGBoost) */
 .tech-txt-icon {
     font-family: var(--font-mono);
     font-size: 1rem;
@@ -184,11 +184,6 @@ h2 {
 .xgboost-badge {
     color: #ff6f00;
     border: 1px solid #ff6f00;
-}
-
-.flet-badge {
-    color: #00c4ee;
-    border: 1px solid #00c4ee;
 }
 
 .tech-card span {
