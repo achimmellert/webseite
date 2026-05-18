@@ -1,13 +1,10 @@
-/* Grundlegendes CSS-Reset & angepasste Variablen */
 :root {
-    --bg-color: #fcfbf7;     /* Sehr heller, warmer Creme/Gelb-Ton */
-    --text-main: #2b2b2b;    /* Weiches Schwarz für Fließtext */
-    --text-muted: #5e5e5e;   /* Grau für Untertitel */
-    --accent-color: #1a1a1a; 
-    --accent-hover: #d97706; /* Warmer Senf/Gelb-Ton beim Hovern (ersetzt das Blau) */
+    --bg-color: #fcfbf7;
+    --text-main: #2b2b2b;
+    --text-muted: #5e5e5e;
+    --accent-color: #1a1a1a;
+    --accent-hover: #d97706;
     --border-color: #e5e5e5;
-    
-    /* Mix aus klassischer System-Schrift und Monospace für den "Entwickler"-Look */
     --font-stack: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
 }
@@ -30,20 +27,19 @@ body {
 }
 
 .container {
-    max-width: 760px; /* Etwas schmaler für besseren Lesefluss */
+    max-width: 760px;
     margin: 0 auto;
     width: 100%;
     flex: 1;
 }
 
-/* Header Sektion */
 .profile-header {
     display: flex;
-    align-items: flex-start; /* Asymmetrische Ausrichtung */
+    align-items: flex-start;
     gap: 35px;
     padding-bottom: 45px;
     margin-bottom: 45px;
-    border-bottom: 1px dashed var(--border-color); /* Gestrichelte Linie statt solid, wirkt mehr handgemacht */
+    border-bottom: 1px dashed var(--border-color);
 }
 
 .avatar-container {
@@ -53,9 +49,9 @@ body {
 .profile-img {
     width: 110px;
     height: 110px;
-    border-radius: 12px; /* Leicht abgerundete Ecken statt perfekter Kreis */
+    border-radius: 12px;
     object-fit: cover;
-    filter: grayscale(10%); /* Nimmt dem Bild etwas Sättigung für einen professionelleren Look */
+    filter: grayscale(10%);
 }
 
 .profile-title h1 {
@@ -73,14 +69,12 @@ body {
     margin-bottom: 18px;
 }
 
-/* Container für Icons */
 .profile-actions {
     display: flex;
     align-items: center;
-    gap: 25px; /* Vergrößerter Abstand zwischen CV und Github */
+    gap: 25px;
 }
 
-/* Gemeinsamer Stil für beide Icons */
 .icon-link {
     color: var(--text-main);
     display: inline-flex;
@@ -90,7 +84,6 @@ body {
     transition: all 0.2s ease-in-out;
 }
 
-/* Spezifisch für den CV-Button (als dezente Pille) */
 .cv-link {
     gap: 8px;
     border: 1px solid var(--border-color);
@@ -101,7 +94,6 @@ body {
     background-color: transparent;
 }
 
-/* Spezifisch für das GitHub-Icon */
 .github-link {
     width: 38px;
     height: 38px;
@@ -113,12 +105,10 @@ body {
     transform: translateY(-2px);
 }
 
-/* Über mich Sektion */
 .about-section {
     margin-bottom: 60px;
 }
 
-/* Technische, minimalistische Überschriften */
 h2 {
     font-family: var(--font-mono);
     font-size: 1rem;
@@ -134,7 +124,6 @@ h2 {
     color: var(--text-main);
 }
 
-/* Tech-Stack Sektion - Weg von den klobigen KI-Karten, hin zu Minimalismus */
 .tech-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -148,7 +137,7 @@ h2 {
     justify-content: center;
     gap: 12px;
     padding: 15px 10px;
-    border-bottom: 2px solid transparent; /* Dezente Hover-Linie statt Kasten */
+    border-bottom: 2px solid transparent;
     transition: all 0.2s ease;
 }
 
@@ -167,7 +156,6 @@ h2 {
     object-fit: contain;
 }
 
-/* Text-Badges (XGBoost) */
 .tech-txt-icon {
     font-family: var(--font-mono);
     font-size: 1rem;
@@ -188,13 +176,12 @@ h2 {
 
 .tech-card span {
     font-size: 0.85rem;
-    font-family: var(--font-mono); /* Tech-Stack Namen in Monospace */
+    font-family: var(--font-mono);
     color: var(--text-muted);
 }
 
-/* Footer */
 .footer {
-    text-align: left; /* Linksbündig wirkt unkonventioneller/moderner */
+    text-align: left;
     padding: 30px 0;
     font-family: var(--font-mono);
     color: #a3a3a3;
@@ -203,7 +190,6 @@ h2 {
     margin-top: auto;
 }
 
-/* Responsive */
 @media (max-width: 600px) {
     .profile-header {
         flex-direction: column;
